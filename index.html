@@ -398,7 +398,7 @@ function frame(){tick=false;const H=innerHeight;
   let c=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<120)c=s;nav.classList.toggle('day',c.classList.contains('light'));$$('#nav nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+c.id));
   const os=$('#order').getBoundingClientRect(),seen=os.top<H*.7;if(seen!=orderSeen){orderSeen=seen;pill()}
 }
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',size);addEventListener('load',size);
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',size);addEventListener('load',()=>{size();const t=/^#[a-z]+$/.test(location.hash)&&$(location.hash);if(t)setTimeout(()=>scrollTo({top:t.offsetTop,behavior:'instant'}),60)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.rv').forEach(e=>io.observe(e));
 
 const F=['fname','foutlet','fhow','fguests','fdate','ftime','fnote'];
